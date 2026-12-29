@@ -10,9 +10,9 @@ import "./css/globals.scss";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Portfolio of S. R. Nirob - Fullstack Developer",
+  title: "Saifur Rahman Nirob | Full-Stack Software Engineer",
   description:
-    "This is the portfolio of S. R. Nirob. I am a fullstack developer and a self taught developer. I love to learn new things and I am always open to collaborating with others. I am a quick learner and I am always looking for new challenges.",
+    "Saifur Rahman Nirob's portfolio: full-stack application development, React and Next.js, TypeScript, Node.js, NestJS, PostgreSQL, and AWS cloud services.",
 };
 
 export default function RootLayout({ children }) {

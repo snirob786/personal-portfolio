@@ -5,7 +5,6 @@ import * as React from "react";
 import { MdOutlineLink } from "react-icons/md";
 
 function ProjectCard({ project }) {
-  console.log("🚀 ~ ProjectCard ~ project:", project);
   return (
     <div className="from-[#0d1224] border-[#1b2c68a0] relative rounded-lg border bg-gradient-to-r to-[#0a0d37] w-full">
       <div className="flex flex-row">
@@ -64,19 +63,30 @@ function ProjectCard({ project }) {
             <span className="text-gray-400">{`};`}</span>
           </div>
         </code>
-        {project.url && (
-          <div className="flex items-center justify-end">
-            <div className="w-max">
+        {(project.code || project.url) && (
+          <div className="mt-4 flex flex-wrap items-center justify-end gap-3">
+            {project.code && (
               <Link
-                className="flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-3 md:px-8 py-3 md:py-4 text-center text-xs font-normal uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-medium"
-                role="button"
+                className="inline-flex items-center gap-2 rounded-full border border-violet-500 px-4 py-2 text-xs font-medium uppercase text-white transition-colors hover:bg-violet-800"
                 target="_blank"
-                href={project.url}
+                rel="noopener noreferrer"
+                href={project.code}
               >
-                <span>View Live</span>
+                Source code
                 <MdOutlineLink size={16} />
               </Link>
-            </div>
+            )}
+            {project.url && (
+              <Link
+                className="inline-flex items-center gap-2 rounded-full border border-violet-500 px-4 py-2 text-xs font-medium uppercase text-white transition-colors hover:bg-violet-800"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={project.url}
+              >
+                Project website
+                <MdOutlineLink size={16} />
+              </Link>
+            )}
           </div>
         )}
       </div>
